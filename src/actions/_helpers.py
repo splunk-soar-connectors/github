@@ -12,8 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from soar_sdk.exceptions import ActionFailure
 from urllib.parse import quote
+
+from soar_sdk.exceptions import ActionFailure
 
 from ..client import call_github
 from ..consts import (

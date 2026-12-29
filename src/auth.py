@@ -28,7 +28,6 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 import httpx
-
 from soar_sdk.auth import (
     OAuthBearerAuth,
     OAuthConfig,

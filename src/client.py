@@ -18,7 +18,6 @@
 # place that fires a request, delegating credential resolution to auth.py.
 
 import httpx
-
 from soar_sdk.exceptions import ActionFailure
 
 from .auth import resolve_github_auth
