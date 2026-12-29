@@ -70,9 +70,7 @@ class AddMemberOutput(ActionOutput):
     state: str | None = OutputField(
         example_values=["active", "pending"], column_name="Membership State"
     )
-    status: str = OutputField(
-        example_values=["success", "failed"], column_name="Status"
-    )
+    status: str = OutputField(example_values=["success", "failed"], column_name="Status")
     role: str | None = OutputField(example_values=["member", "maintainer"])
     url: str | None = OutputField(
         cef_types=["url"],
@@ -80,9 +78,7 @@ class AddMemberOutput(ActionOutput):
     )
 
 
-def add_member(
-    params: AddMemberParams, soar: SOARClient, asset: Asset
-) -> AddMemberOutput:
+def add_member(params: AddMemberParams, soar: SOARClient, asset: Asset) -> AddMemberOutput:
     role = (params.role or "Member").lower()
     team_id = _resolve_team_id(params.team, params.organization_name, asset)
 
@@ -114,14 +110,10 @@ def add_member(
     data = response.json()
     if data.get("state") == "pending":
         soar.set_message(
-            GITHUB_ADD_MEMBER_PENDING_MSG.format(
-                user_name=params.user, team=params.team, role=role
-            )
+            GITHUB_ADD_MEMBER_PENDING_MSG.format(user_name=params.user, team=params.team, role=role)
         )
     else:
         soar.set_message(
-            GITHUB_ADD_MEMBER_MSG.format(
-                user_name=params.user, team=params.team, role=role
-            )
+            GITHUB_ADD_MEMBER_MSG.format(user_name=params.user, team=params.team, role=role)
         )
     return AddMemberOutput(**data, status="success")

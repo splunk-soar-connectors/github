@@ -33,9 +33,7 @@ from ..consts import (
 
 def _format_endpoint(template: str, **segments: object) -> str:
     """Format an API endpoint after encoding each caller-controlled path segment."""
-    return template.format(
-        **{name: quote(str(value), safe="") for name, value in segments.items()}
-    )
+    return template.format(**{name: quote(str(value), safe="") for name, value in segments.items()})
 
 
 def _paginate_all(
@@ -80,9 +78,7 @@ def _resolve_team_id(team: str, org_name: str | None, asset) -> int:
     if not org_name:
         raise ActionFailure(GITHUB_ORGANIZATION_REQUIRED_MSG)
 
-    teams = _paginate_all(
-        _format_endpoint(GITHUB_LIST_TEAMS_ENDPOINT, org_name=org_name), asset
-    )
+    teams = _paginate_all(_format_endpoint(GITHUB_LIST_TEAMS_ENDPOINT, org_name=org_name), asset)
     for t in teams:
         if t.get(GITHUB_JSON_NAME, "").lower() == team.lower():
             return t[GITHUB_JSON_ID]

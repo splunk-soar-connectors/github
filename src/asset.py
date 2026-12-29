@@ -20,6 +20,4 @@ class Asset(BaseAsset):
         description="Personal Access Token (PAT)", sensitive=True
     )
     client_id: str | None = AssetField(description="OAuth App Client ID")
-    client_secret: str | None = AssetField(
-        description="OAuth App Client Secret", sensitive=True
-    )
+    client_secret: str | None = AssetField(description="OAuth App Client Secret", sensitive=True)

@@ -38,9 +38,7 @@ class ListReposParams(Params):
         cef_types=["github organization name"],
         column_name="Organization Name",
     )
-    limit: int | None = Param(
-        description="Maximum number of repositories to be fetched"
-    )
+    limit: int | None = Param(description="Maximum number of repositories to be fetched")
 
 
 class LicenseOutput(ActionOutput):
@@ -75,9 +73,7 @@ class OwnerOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[41309165])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -103,9 +99,7 @@ class OwnerOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["Organization"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class PermissionsOutput(ActionOutput):
@@ -117,28 +111,20 @@ class PermissionsOutput(ActionOutput):
 class ListReposOutput(PermissiveActionOutput):
     # Column fields in widget display order
     id: float = OutputField(example_values=[141304012], column_name="Repo Id")
-    full_name: str = OutputField(
-        example_values=["test/test-repo"], column_name="Repo Full Name"
-    )
+    full_name: str = OutputField(example_values=["test/test-repo"], column_name="Repo Full Name")
     description: str | None = OutputField(
         example_values=["Test Repo 1"], column_name="Repo Description"
     )
     repo_owner: str | None = OutputField(
         cef_types=["github username"], example_values=["test"], column_name="Repo Owner"
     )
-    created_at: str = OutputField(
-        example_values=["2018-07-16T23:05:00Z"], column_name="Created At"
-    )
-    updated_at: str = OutputField(
-        example_values=["2018-07-16T23:03:00Z"], column_name="Updated At"
-    )
+    created_at: str = OutputField(example_values=["2018-07-16T23:05:00Z"], column_name="Created At")
+    updated_at: str = OutputField(example_values=["2018-07-16T23:03:00Z"], column_name="Updated At")
     private: bool = OutputField(column_name="Is Private")
     # Non-column fields
     archive_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/{archive_format}{/ref}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/{archive_format}{/ref}"],
     )
     archived: bool
     assignees_url: str = OutputField(
@@ -151,24 +137,18 @@ class ListReposOutput(PermissiveActionOutput):
     )
     branches_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/branches{/branch}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/branches{/branch}"],
     )
     clone_url: str = OutputField(
         cef_types=["url"], example_values=["https://github.com/test/test-repo.git"]
     )
     collaborators_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/collaborators{/collaborator}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/collaborators{/collaborator}"],
     )
     comments_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/comments{/number}"],
     )
     commits_url: str = OutputField(
         cef_types=["url"],
@@ -176,9 +156,7 @@ class ListReposOutput(PermissiveActionOutput):
     )
     compare_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/compare/{base}...{head}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/compare/{base}...{head}"],
     )
     contents_url: str = OutputField(
         cef_types=["url"],
@@ -210,9 +188,7 @@ class ListReposOutput(PermissiveActionOutput):
     )
     git_commits_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/git/commits{/sha}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/git/commits{/sha}"],
     )
     git_refs_url: str = OutputField(
         cef_types=["url"],
@@ -238,15 +214,11 @@ class ListReposOutput(PermissiveActionOutput):
     )
     issue_comment_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/issues/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/issues/comments{/number}"],
     )
     issue_events_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/issues/events{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/issues/events{/number}"],
     )
     issues_url: str = OutputField(
         cef_types=["url"],
@@ -272,9 +244,7 @@ class ListReposOutput(PermissiveActionOutput):
     )
     milestones_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/milestones{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/milestones{/number}"],
     )
     mirror_url: str | None = OutputField(cef_types=["url"])
     name: str = OutputField(example_values=["test-repo"])
@@ -355,14 +325,10 @@ def _flatten_owner(item: dict) -> dict:
     return item
 
 
-def list_repos(
-    params: ListReposParams, soar: SOARClient, asset: Asset
-) -> list[ListReposOutput]:
+def list_repos(params: ListReposParams, soar: SOARClient, asset: Asset) -> list[ListReposOutput]:
     if params.limit is not None and params.limit <= 0:
         raise ActionFailure("limit must be a positive integer")
-    endpoint = _format_endpoint(
-        GITHUB_LIST_REPOS_ENDPOINT, org_name=params.organization_name
-    )
+    endpoint = _format_endpoint(GITHUB_LIST_REPOS_ENDPOINT, org_name=params.organization_name)
     output = [
         ListReposOutput(**_flatten_owner(r))
         for r in _paginate_all(endpoint, asset, limit=params.limit)

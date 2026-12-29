@@ -33,9 +33,7 @@ logger = getLogger()
 
 
 class ListEventsParams(Params):
-    username: str = Param(
-        description="Username", primary=True, cef_types=["github username"]
-    )
+    username: str = Param(description="Username", primary=True, cef_types=["github username"])
 
 
 class ActorOutput(ActionOutput):
@@ -43,15 +41,11 @@ class ActorOutput(ActionOutput):
         cef_types=["url"],
         example_values=["https://avatars.githubusercontent.com/u/41301719?"],
     )
-    display_login: str | None = OutputField(
-        cef_types=["github username"], example_values=["test"]
-    )
+    display_login: str | None = OutputField(cef_types=["github username"], example_values=["test"])
     gravatar_id: str | None
     id: float = OutputField(example_values=[41301719])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class OrgOutput(ActionOutput):
@@ -61,12 +55,8 @@ class OrgOutput(ActionOutput):
     )
     gravatar_id: str | None
     id: float = OutputField(example_values=[41301665])
-    login: str = OutputField(
-        cef_types=["github organization name"], example_values=["test"]
-    )
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/orgs/test"]
-    )
+    login: str = OutputField(cef_types=["github organization name"], example_values=["test"])
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/orgs/test"])
 
 
 class DismisserOutput(ActionOutput):
@@ -91,9 +81,7 @@ class DismisserOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[1032411])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -127,9 +115,7 @@ class DismisserOutput(ActionOutput):
 class AlertOutput(ActionOutput):
     affected_package_name: str = OutputField(example_values=["many_versioned_gem"])
     affected_range: str = OutputField(example_values=["0.2.0"])
-    dismiss_reason: str | None = OutputField(
-        example_values=["No bandwidth to fix this"]
-    )
+    dismiss_reason: str | None = OutputField(example_values=["No bandwidth to fix this"])
     dismissed_at: str | None = OutputField(example_values=["2017-10-25T00:00:00+00:00"])
     dismisser: DismisserOutput | None
     external_identifier: str = OutputField(example_values=["CVE-2018-3728"])
@@ -163,9 +149,7 @@ class BlockedUserOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[406494157])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -191,9 +175,7 @@ class BlockedUserOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class BodyOutput(ActionOutput):
@@ -251,9 +233,7 @@ class PermissionsOutput(ActionOutput):
 class RepositoryOutput(ActionOutput):
     archive_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/{archive_format}{/ref}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/{archive_format}{/ref}"],
     )
     archived: bool
     assignees_url: str = OutputField(
@@ -266,24 +246,18 @@ class RepositoryOutput(ActionOutput):
     )
     branches_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/branches{/branch}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/branches{/branch}"],
     )
     clone_url: str = OutputField(
         cef_types=["url"], example_values=["https://github.com/test/test-repo.git"]
     )
     collaborators_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/collaborators{/collaborator}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/collaborators{/collaborator}"],
     )
     comments_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/comments{/number}"],
     )
     commits_url: str = OutputField(
         cef_types=["url"],
@@ -291,9 +265,7 @@ class RepositoryOutput(ActionOutput):
     )
     compare_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/compare/{base}...{head}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/compare/{base}...{head}"],
     )
     contents_url: str = OutputField(
         cef_types=["url"],
@@ -328,9 +300,7 @@ class RepositoryOutput(ActionOutput):
     full_name: str = OutputField(example_values=["test/test-repo"])
     git_commits_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/git/commits{/sha}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/git/commits{/sha}"],
     )
     git_refs_url: str = OutputField(
         cef_types=["url"],
@@ -346,9 +316,7 @@ class RepositoryOutput(ActionOutput):
     has_pages: bool
     has_projects: bool
     has_wiki: bool
-    homepage: str | None = OutputField(
-        cef_types=["url"], example_values=["https://test.com"]
-    )
+    homepage: str | None = OutputField(cef_types=["url"], example_values=["https://test.com"])
     hooks_url: str = OutputField(
         cef_types=["url"],
         example_values=["https://api.github.com/repos/test/test-repo/hooks"],
@@ -359,15 +327,11 @@ class RepositoryOutput(ActionOutput):
     id: float = OutputField(example_values=[135493233])
     issue_comment_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/issues/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/issues/comments{/number}"],
     )
     issue_events_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/issues/events{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/issues/events{/number}"],
     )
     issues_url: str = OutputField(
         cef_types=["url"],
@@ -394,9 +358,7 @@ class RepositoryOutput(ActionOutput):
     )
     milestones_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/milestones{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/milestones{/number}"],
     )
     mirror_url: str | None = OutputField(cef_types=["url"])
     name: str = OutputField(example_values=["test-repo"])
@@ -505,9 +467,7 @@ class OwnerOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[29939753])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -533,9 +493,7 @@ class OwnerOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class AppOutput(ActionOutput):
@@ -578,9 +536,7 @@ class AuthorOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[1])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(example_values=["MDQ6VXNlcjE="])
@@ -604,9 +560,7 @@ class AuthorOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class CommitterOutput(ActionOutput):
@@ -650,9 +604,7 @@ class CommitsOutput(ActionOutput):
 class HtmlOutput(ActionOutput):
     href: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://github.com/test/test-repo/pull/1#pullrequestreview-124575911"
-        ],
+        example_values=["https://github.com/test/test-repo/pull/1#pullrequestreview-124575911"],
     )
 
 
@@ -666,9 +618,7 @@ class IssueOutput(ActionOutput):
 class ReviewCommentOutput(ActionOutput):
     href: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test/pulls/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test/pulls/comments{/number}"],
     )
 
 
@@ -722,9 +672,7 @@ class AssigneeOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[29939753])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -750,9 +698,7 @@ class AssigneeOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class AssigneesOutput(ActionOutput):
@@ -777,9 +723,7 @@ class AssigneesOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[29939753])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -805,9 +749,7 @@ class AssigneesOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class LicenseOutput(ActionOutput):
@@ -851,9 +793,7 @@ class UserOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[1032411])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -879,9 +819,7 @@ class UserOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class BaseOutput(ActionOutput):
@@ -946,9 +884,7 @@ class MergedByOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[47313])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(example_values=["MDQ6VXNlcjQ3MzEz"])
@@ -972,9 +908,7 @@ class MergedByOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class CreatorOutput(ActionOutput):
@@ -999,9 +933,7 @@ class CreatorOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[73419])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(example_values=["MDQ6VXNlcjczNDE5"])
@@ -1025,9 +957,7 @@ class CreatorOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class MilestoneOutput(ActionOutput):
@@ -1081,9 +1011,7 @@ class RequestedReviewersOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[57224])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(example_values=["MDQ6VXNlcjU3MjI0"])
@@ -1107,9 +1035,7 @@ class RequestedReviewersOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class OrganizationOutput(ActionOutput):
@@ -1129,16 +1055,12 @@ class OrganizationOutput(ActionOutput):
     hooks_url: str = OutputField(
         cef_types=["url"], example_values=["https://api.github.com/orgs/test/hooks"]
     )
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[41309665])
     issues_url: str = OutputField(
         cef_types=["url"], example_values=["https://api.github.com/orgs/test/issues"]
     )
-    login: str = OutputField(
-        cef_types=["github organization name"], example_values=["test"]
-    )
+    login: str = OutputField(cef_types=["github organization name"], example_values=["test"])
     members_url: str = OutputField(
         cef_types=["url"],
         example_values=["https://api.github.com/orgs/test/members{/member}"],
@@ -1157,9 +1079,7 @@ class OrganizationOutput(ActionOutput):
     )
     type: str = OutputField(example_values=["Organization"])
     updated_at: str = OutputField(example_values=["2018-07-16T23:02:38Z"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/orgs/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/orgs/test"])
 
 
 class RequestedTeamsOutput(ActionOutput):
@@ -1223,9 +1143,7 @@ class CheckSuiteOutput(ActionOutput):
     )
     check_runs_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/check-suites/5/check-runs"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/check-suites/5/check-runs"],
     )
     conclusion: str | None = OutputField(example_values=["neutral"])
     created_at: str = OutputField(example_values=["2018-04-25 20:42:10"])
@@ -1241,9 +1159,7 @@ class CheckSuiteOutput(ActionOutput):
     latest_check_runs_count: float = OutputField(example_values=[1])
     latest_check_runs_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/check-suites/5/check-runs"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/check-suites/5/check-runs"],
     )
     pull_requests: list[PullRequestsOutput]
     status: str = OutputField(example_values=["completed"])
@@ -1254,9 +1170,7 @@ class OutputOutput(ActionOutput):
     annotations_count: float = OutputField(example_values=[12])
     annotations_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/check-runs/4/annotations"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/check-runs/4/annotations"],
     )
     summary: str | None = OutputField(example_values=["It's all good"])
     text: str | None = OutputField(example_values=["Sample text"])
@@ -1288,9 +1202,7 @@ class CommentOutput(ActionOutput):
     diff_hunk: str = OutputField(example_values=["Sample"])
     html_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://github.com/twigphp/Twig/pull/2721#issuecomment-406494157"
-        ],
+        example_values=["https://github.com/twigphp/Twig/pull/2721#issuecomment-406494157"],
     )
     id: float = OutputField(example_values=[406494157])
     in_reply_to_id: float | None = OutputField(example_values=[203123149])
@@ -1321,9 +1233,7 @@ class CommentOutput(ActionOutput):
     updated_at: str = OutputField(example_values=["2018-07-20T05:36:22Z"])
     url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/twigphp/Twig/issues/comments/406494157"
-        ],
+        example_values=["https://api.github.com/repos/twigphp/Twig/issues/comments/406494157"],
     )
     user: UserOutput
 
@@ -1331,9 +1241,7 @@ class CommentOutput(ActionOutput):
 class ForkeeOutput(ActionOutput):
     archive_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-proj/{archive_format}{/ref}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-proj/{archive_format}{/ref}"],
     )
     archived: bool
     assignees_url: str = OutputField(
@@ -1346,24 +1254,18 @@ class ForkeeOutput(ActionOutput):
     )
     branches_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-proj/branches{/branch}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-proj/branches{/branch}"],
     )
     clone_url: str = OutputField(
         cef_types=["url"], example_values=["https://github.com/test/test-proj.git"]
     )
     collaborators_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-proj/collaborators{/collaborator}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-proj/collaborators{/collaborator}"],
     )
     comments_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-proj/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-proj/comments{/number}"],
     )
     commits_url: str = OutputField(
         cef_types=["url"],
@@ -1371,9 +1273,7 @@ class ForkeeOutput(ActionOutput):
     )
     compare_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-proj/compare/{base}...{head}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-proj/compare/{base}...{head}"],
     )
     contents_url: str = OutputField(
         cef_types=["url"],
@@ -1408,9 +1308,7 @@ class ForkeeOutput(ActionOutput):
     full_name: str = OutputField(example_values=["test/test-repo"])
     git_commits_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-proj/git/commits{/sha}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-proj/git/commits{/sha}"],
     )
     git_refs_url: str = OutputField(
         cef_types=["url"],
@@ -1426,9 +1324,7 @@ class ForkeeOutput(ActionOutput):
     has_pages: bool
     has_projects: bool
     has_wiki: bool
-    homepage: str | None = OutputField(
-        cef_types=["url"], example_values=["https://test.com"]
-    )
+    homepage: str | None = OutputField(cef_types=["url"], example_values=["https://test.com"])
     hooks_url: str = OutputField(
         cef_types=["url"],
         example_values=["https://api.github.com/repos/test/test-proj/hooks"],
@@ -1439,15 +1335,11 @@ class ForkeeOutput(ActionOutput):
     id: float = OutputField(example_values=[141670240])
     issue_comment_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-proj/issues/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-proj/issues/comments{/number}"],
     )
     issue_events_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-proj/issues/events{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-proj/issues/events{/number}"],
     )
     issues_url: str = OutputField(
         cef_types=["url"],
@@ -1473,9 +1365,7 @@ class ForkeeOutput(ActionOutput):
     )
     milestones_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-proj/milestones{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-proj/milestones{/number}"],
     )
     mirror_url: str | None = OutputField(cef_types=["url"])
     name: str = OutputField(example_values=["test-proj"])
@@ -1626,9 +1516,7 @@ class MemberOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[41301719])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -1654,9 +1542,7 @@ class MemberOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class PagesOutput(ActionOutput):
@@ -1771,9 +1657,7 @@ class UploaderOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[41309719])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -1799,9 +1683,7 @@ class UploaderOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class AssetsOutput(ActionOutput):
@@ -1826,9 +1708,7 @@ class AssetsOutput(ActionOutput):
     uploader: UploaderOutput
     url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-proj/releases/assets/8946908"
-        ],
+        example_values=["https://api.github.com/repos/test/test-proj/releases/assets/8946908"],
     )
 
 
@@ -1836,9 +1716,7 @@ class ReleaseOutput(ActionOutput):
     assets: list[AssetsOutput]
     assets_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/toml-lang/toml/releases/11865985/assets"
-        ],
+        example_values=["https://api.github.com/repos/toml-lang/toml/releases/11865985/assets"],
     )
     author: AuthorOutput
     body: str | None = OutputField(example_values=["Sample body"])
@@ -1869,9 +1747,7 @@ class ReleaseOutput(ActionOutput):
     )
     url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/toml-lang/toml/releases/11865985"
-        ],
+        example_values=["https://api.github.com/repos/toml-lang/toml/releases/11865985"],
     )
     zipball_url: str = OutputField(
         cef_types=["url"],
@@ -1882,9 +1758,7 @@ class ReleaseOutput(ActionOutput):
 class RepositoriesAddedOutput(ActionOutput):
     archive_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/{archive_format}{/ref}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/{archive_format}{/ref}"],
     )
     archived: bool
     assignees_url: str = OutputField(
@@ -1897,24 +1771,18 @@ class RepositoriesAddedOutput(ActionOutput):
     )
     branches_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/branches{/branch}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/branches{/branch}"],
     )
     clone_url: str = OutputField(
         cef_types=["url"], example_values=["https://github.com/test/test-repo.git"]
     )
     collaborators_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/collaborators{/collaborator}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/collaborators{/collaborator}"],
     )
     comments_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/comments{/number}"],
     )
     commits_url: str = OutputField(
         cef_types=["url"],
@@ -1922,9 +1790,7 @@ class RepositoriesAddedOutput(ActionOutput):
     )
     compare_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/compare/{base}...{head}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/compare/{base}...{head}"],
     )
     contents_url: str = OutputField(
         cef_types=["url"],
@@ -1959,9 +1825,7 @@ class RepositoriesAddedOutput(ActionOutput):
     full_name: str = OutputField(example_values=["test/test-repo"])
     git_commits_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/git/commits{/sha}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/git/commits{/sha}"],
     )
     git_refs_url: str = OutputField(
         cef_types=["url"],
@@ -1977,9 +1841,7 @@ class RepositoriesAddedOutput(ActionOutput):
     has_pages: bool
     has_projects: bool
     has_wiki: bool
-    homepage: str | None = OutputField(
-        cef_types=["url"], example_values=["https://test.com"]
-    )
+    homepage: str | None = OutputField(cef_types=["url"], example_values=["https://test.com"])
     hooks_url: str = OutputField(
         cef_types=["url"],
         example_values=["https://api.github.com/repos/test/test-repo/hooks"],
@@ -1990,15 +1852,11 @@ class RepositoriesAddedOutput(ActionOutput):
     id: float = OutputField(example_values=[135493233])
     issue_comment_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/issues/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/issues/comments{/number}"],
     )
     issue_events_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/issues/events{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/issues/events{/number}"],
     )
     issues_url: str = OutputField(
         cef_types=["url"],
@@ -2024,9 +1882,7 @@ class RepositoriesAddedOutput(ActionOutput):
     )
     milestones_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/milestones{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/milestones{/number}"],
     )
     mirror_url: str | None = OutputField(cef_types=["url"])
     name: str = OutputField(example_values=["test-repo"])
@@ -2098,9 +1954,7 @@ class RepositoriesAddedOutput(ActionOutput):
 class RepositoriesRemovedOutput(ActionOutput):
     archive_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/{archive_format}{/ref}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/{archive_format}{/ref}"],
     )
     archived: bool
     assignees_url: str = OutputField(
@@ -2113,24 +1967,18 @@ class RepositoriesRemovedOutput(ActionOutput):
     )
     branches_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/branches{/branch}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/branches{/branch}"],
     )
     clone_url: str = OutputField(
         cef_types=["url"], example_values=["https://github.com/test/test-repo.git"]
     )
     collaborators_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/collaborators{/collaborator}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/collaborators{/collaborator}"],
     )
     comments_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/comments{/number}"],
     )
     commits_url: str = OutputField(
         cef_types=["url"],
@@ -2138,9 +1986,7 @@ class RepositoriesRemovedOutput(ActionOutput):
     )
     compare_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/compare/{base}...{head}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/compare/{base}...{head}"],
     )
     contents_url: str = OutputField(
         cef_types=["url"],
@@ -2175,9 +2021,7 @@ class RepositoriesRemovedOutput(ActionOutput):
     full_name: str = OutputField(example_values=["test/test-repo"])
     git_commits_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/git/commits{/sha}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/git/commits{/sha}"],
     )
     git_refs_url: str = OutputField(
         cef_types=["url"],
@@ -2193,9 +2037,7 @@ class RepositoriesRemovedOutput(ActionOutput):
     has_pages: bool
     has_projects: bool
     has_wiki: bool
-    homepage: str | None = OutputField(
-        cef_types=["url"], example_values=["https://test.com"]
-    )
+    homepage: str | None = OutputField(cef_types=["url"], example_values=["https://test.com"])
     hooks_url: str = OutputField(
         cef_types=["url"],
         example_values=["https://api.github.com/repos/test/test-repo/hooks"],
@@ -2206,15 +2048,11 @@ class RepositoriesRemovedOutput(ActionOutput):
     id: float = OutputField(example_values=[135493233])
     issue_comment_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/issues/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/issues/comments{/number}"],
     )
     issue_events_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/issues/events{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/issues/events{/number}"],
     )
     issues_url: str = OutputField(
         cef_types=["url"],
@@ -2240,9 +2078,7 @@ class RepositoriesRemovedOutput(ActionOutput):
     )
     milestones_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test-repo/milestones{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test-repo/milestones{/number}"],
     )
     mirror_url: str | None = OutputField(cef_types=["url"])
     name: str = OutputField(example_values=["test-repo"])
@@ -2322,9 +2158,7 @@ class ReviewOutput(ActionOutput):
     )
     html_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://github.com/test/test-repo/pull/1#pullrequestreview-124575911"
-        ],
+        example_values=["https://github.com/test/test-repo/pull/1#pullrequestreview-124575911"],
     )
     id: float = OutputField(example_values=[124575911])
     node_id: str = OutputField(
@@ -2363,9 +2197,7 @@ class SenderOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[406494157])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -2391,9 +2223,7 @@ class SenderOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class PayloadPullRequestLinksOutput(ActionOutput):
@@ -2455,9 +2285,7 @@ class PayloadIssueOutput(ActionOutput):
     labels: list[LabelsOutput]
     labels_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test/issues/1/labels{/name}"
-        ],
+        example_values=["https://api.github.com/repos/test/test/issues/1/labels{/name}"],
     )
     locked: bool
     milestone: MilestoneOutput | None
@@ -2546,9 +2374,7 @@ class PayloadPullRequestOutput(ActionOutput):
     requested_teams: list[RequestedTeamsOutput]
     review_comment_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/test/test/pulls/comments{/number}"
-        ],
+        example_values=["https://api.github.com/repos/test/test/pulls/comments{/number}"],
     )
     review_comments: float = OutputField(example_values=[0])
     review_comments_url: str = OutputField(
@@ -2598,17 +2424,13 @@ class PayloadOutput(PermissiveActionOutput):
     commits: list[CommitsOutput] | None = None
     compare: str | None = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://github.com/test/test-repo/compare/a10867b14bb7...000000000000"
-        ],
+        example_values=["https://github.com/test/test-repo/compare/a10867b14bb7...000000000000"],
     )
     created: bool | None = None
     deleted: bool | None = None
     description: str | None = OutputField(example_values=["test-repo-Description"])
     distinct_size: float | None = OutputField(example_values=[100])
-    effective_date: str | None = OutputField(
-        example_values=["2017-10-25T00:00:00+00:00"]
-    )
+    effective_date: str | None = OutputField(example_values=["2017-10-25T00:00:00+00:00"])
     forced: bool | None = None
     forkee: ForkeeOutput | None = None
     head: str | None = OutputField(
@@ -2649,9 +2471,7 @@ class ListEventsOutput(PermissiveActionOutput):
     id: str = OutputField(example_values=["7987124418"], column_name="Event ID")
     type: str = OutputField(example_values=["CreateEvent"], column_name="Event Type")
     public: bool = OutputField(column_name="Public")
-    created_at: str = OutputField(
-        example_values=["2018-07-19T06:26:57Z"], column_name="Created At"
-    )
+    created_at: str = OutputField(example_values=["2018-07-19T06:26:57Z"], column_name="Created At")
     repo_name: str | None = OutputField(
         cef_types=["github repo"],
         example_values=["test-repo"],
@@ -2686,9 +2506,7 @@ def _flatten_repo_and_org(item: dict) -> dict:
     return item
 
 
-def list_events(
-    params: ListEventsParams, soar: SOARClient, asset: Asset
-) -> list[ListEventsOutput]:
+def list_events(params: ListEventsParams, soar: SOARClient, asset: Asset) -> list[ListEventsOutput]:
     endpoint = _format_endpoint(GITHUB_EVENTS_ENDPOINT, username=params.username)
     results = []
     page = 1

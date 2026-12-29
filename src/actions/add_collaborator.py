@@ -107,9 +107,7 @@ class InviteeOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[29900753])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -135,9 +133,7 @@ class InviteeOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class InviterOutput(ActionOutput):
@@ -162,9 +158,7 @@ class InviterOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[41300385])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(
@@ -190,9 +184,7 @@ class InviterOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class AddCollaboratorOutput(PermissiveActionOutput):
@@ -249,9 +241,7 @@ def add_collaborator(
     for collaborator in direct_collaborators:
         if user.lower() == collaborator.get(GITHUB_JSON_LOGIN, "").lower():
             if _if_role_same(collaborator, role):
-                return AddCollaboratorOutput(
-                    invite_sent=False, collaborator_added=False
-                )
+                return AddCollaboratorOutput(invite_sent=False, collaborator_added=False)
             collaborator_exists_diff_role = True
             break
     else:
@@ -266,17 +256,13 @@ def add_collaborator(
         for invitation in pending:
             if (
                 user.lower()
-                == invitation.get(GITHUB_JSON_INVITEE, {})
-                .get(GITHUB_JSON_LOGIN, "")
-                .lower()
+                == invitation.get(GITHUB_JSON_INVITEE, {}).get(GITHUB_JSON_LOGIN, "").lower()
             ):
                 if (
                     role_mapping[role].lower()
                     == invitation.get(GITHUB_JSON_PERMISSIONS, "").lower()
                 ):
-                    return AddCollaboratorOutput(
-                        invite_sent=False, collaborator_added=False
-                    )
+                    return AddCollaboratorOutput(invite_sent=False, collaborator_added=False)
                 if override:
                     upd_endpoint = _format_endpoint(
                         GITHUB_UPDATE_DELETE_COLLABORATOR_INVITATION_ENDPOINT,
@@ -292,9 +278,7 @@ def add_collaborator(
                             json={GITHUB_JSON_PERMISSIONS: role_mapping[role]},
                         )
                     )
-                    return AddCollaboratorOutput(
-                        invite_sent=True, collaborator_added=False
-                    )
+                    return AddCollaboratorOutput(invite_sent=True, collaborator_added=False)
                 raise ActionFailure(GITHUB_COLLABORATOR_INVITATION_NOT_UPDATED_MSG)
 
     # 3. Collaborator exists with different role — update only if override=True
@@ -333,8 +317,6 @@ def add_collaborator(
         )
     # 204 — user directly added (org member)
     soar.set_message(
-        GITHUB_COLLABORATOR_ADDED_MSG.format(
-            user_name=user, repo_full_name=repo, repo_role=role
-        )
+        GITHUB_COLLABORATOR_ADDED_MSG.format(user_name=user, repo_full_name=repo, repo_role=role)
     )
     return AddCollaboratorOutput(invite_sent=False, collaborator_added=True)

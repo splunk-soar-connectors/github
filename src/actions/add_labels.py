@@ -38,12 +38,8 @@ class AddLabelsParams(Params):
     repo_name: str = Param(
         description="Name of the repository", primary=True, cef_types=["github repo"]
     )
-    issue_number: int = Param(
-        description="Issue ID", primary=True, cef_types=["github issue id"]
-    )
-    labels: str = Param(
-        description="Comma-separated list of labels to add to the issue"
-    )
+    issue_number: int = Param(description="Issue ID", primary=True, cef_types=["github issue id"])
+    labels: str = Param(description="Comma-separated list of labels to add to the issue")
 
 
 class AddLabelsOutput(ActionOutput):
@@ -57,15 +53,11 @@ class AddLabelsOutput(ActionOutput):
     )
     url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/repoowner/TestingAPI/labels/app-testing"
-        ],
+        example_values=["https://api.github.com/repos/repoowner/TestingAPI/labels/app-testing"],
     )
 
 
-def add_labels(
-    params: AddLabelsParams, soar: SOARClient, asset: Asset
-) -> list[AddLabelsOutput]:
+def add_labels(params: AddLabelsParams, soar: SOARClient, asset: Asset) -> list[AddLabelsOutput]:
     labels = [label.strip() for label in params.labels.split(",") if label.strip()]
 
     endpoint = _format_endpoint(
@@ -74,13 +66,9 @@ def add_labels(
         repo_name=params.repo_name,
         issue_number=params.issue_number,
     )
-    response = call_github(
-        GITHUB_REQUEST_POST.upper(), endpoint, asset, json={"labels": labels}
-    )
+    response = call_github(GITHUB_REQUEST_POST.upper(), endpoint, asset, json={"labels": labels})
     _check_response(response)
     soar.set_message(
-        GITHUB_LABEL_ADDED_MSG.format(
-            labels=",".join(labels), issue_number=params.issue_number
-        )
+        GITHUB_LABEL_ADDED_MSG.format(labels=",".join(labels), issue_number=params.issue_number)
     )
     return [AddLabelsOutput(**label) for label in response.json()]

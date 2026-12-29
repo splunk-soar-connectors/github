@@ -25,19 +25,21 @@ GITHUB_JSON_LABELS = "labels"
 GITHUB_JSON_COMMENT_BODY = "comment_body"
 GITHUB_JSON_TO_EMPTY = "to_empty"
 GITHUB_ENDPOINT_ISSUES = "/repos/{repo_owner}/{repo_name}/issues"
-GITHUB_ENDPOINT_COMMENTS = (
-    "/repos/{repo_owner}/{repo_name}/issues/{issue_number}/comments"
-)
+GITHUB_ENDPOINT_COMMENTS = "/repos/{repo_owner}/{repo_name}/issues/{issue_number}/comments"
 GITHUB_ENDPOINT_GET_ISSUE = "/repos/{repo_owner}/{repo_name}/issues/{issue_number}"
 GITHUB_ENDPOINT_LABELS = "/repos/{repo_owner}/{repo_name}/issues/{issue_number}/labels"
 GITHUB_INVALID_INTEGER = 'Please provide non-zero positive integer in "{parameter}"'
 GITHUB_MAKING_CONNECTION_MSG = "Connecting to an endpoint"
 GITHUB_TEST_CONNECTIVITY_FAILED_MSG = "Test connectivity failed"
 GITHUB_TEST_CONNECTIVITY_PASSED_MSG = "Test connectivity passed"
-GITHUB_ORGANIZATION_REQUIRED_MSG = "Parameter 'organization_name' is required if team name is provided in parameter 'team'"
+GITHUB_ORGANIZATION_REQUIRED_MSG = (
+    "Parameter 'organization_name' is required if team name is provided in parameter 'team'"
+)
 GITHUB_USER_NOT_TEAM_MEMBER_MSG = 'Member with username "{user_name}" is not a member of Team "{team}" and all pending invitations have been deleted'
 GITHUB_INVALID_TEAM_ID = 'Team "{team}" not found'
-GITHUB_ALREADY_TEAM_MEMBER_MSG = 'Member with username "{user_name}" already a member of Team "{team}" with role of "{role}"'
+GITHUB_ALREADY_TEAM_MEMBER_MSG = (
+    'Member with username "{user_name}" already a member of Team "{team}" with role of "{role}"'
+)
 GITHUB_ADD_MEMBER_MSG = 'Member with username "{user_name}" successfully added in Team "{team}" and assigned role of "{role}"'
 GITHUB_ADD_MEMBER_PENDING_MSG = 'Member with username "{user_name}" has been successfully sent an invitation to join Team "{team}" with role of "{role}"'
 GITHUB_MEMBER_REMOVAL_MSG = (
@@ -49,22 +51,32 @@ GITHUB_CONFIG_PARAMS_REQUIRED_CONNECTIVITY = (
 GITHUB_CONFIG_PARAMS_REQUIRED = (
     "Please provide a 'personal_access_token' in the asset configuration"
 )
-GITHUB_BASE_URL_NOT_FOUND_MSG = "Phantom Base URL not found in System Settings. Please specify the value in System Settings"
+GITHUB_BASE_URL_NOT_FOUND_MSG = (
+    "Phantom Base URL not found in System Settings. Please specify the value in System Settings"
+)
 GITHUB_OAUTH_URL_MSG = "Using OAuth URL:"
 GITHUB_AUTHORIZE_USER_MSG = "Please authorize user in a separate tab using URL"
 GITHUB_CODE_RECEIVED_MSG = "Code Received"
 GITHUB_GENERATING_ACCESS_TOKEN_MSG = "Generating access token"  # noqa: S105
-GITHUB_ALREADY_COLLABORATOR_MSG = 'User "{user_name}" already a collaborator to repo "{repo_full_name}" with role: "{repo_role}"'
+GITHUB_ALREADY_COLLABORATOR_MSG = (
+    'User "{user_name}" already a collaborator to repo "{repo_full_name}" with role: "{repo_role}"'
+)
 GITHUB_COLLABORATOR_ADDED_MSG = 'User "{user_name}" added successfully as a collaborator to repo "{repo_full_name}" with role "{repo_role}"'
 GITHUB_COLLABORATOR_ROLE_UPDATED_MSG = 'Updated role of user "{user_name}" as a collaborator to repo "{repo_full_name}" with new role: "{repo_role}"'
 GITHUB_COLLABORATOR_INVITATION_SENT_MSG = 'User "{user_name}" sent an invitation to join as a collaborator to repo "{repo_full_name}" with role: "{repo_role}"'
 GITHUB_COLLABORATOR_INVITATION_ALREADY_SENT_MSG = 'Invitation to user "{user_name}" already sent to join as a collaborator to repo "{repo_full_name}" with role: "{repo_role}"'
 GITHUB_COLLABORATOR_INVITATION_UPDATED_MSG = 'Invitation to user "{user_name}" to join as a collaborator to repo "{repo_full_name}" is updated with role: "{repo_role}"'
-GITHUB_COLLABORATOR_INVITATION_NOT_UPDATED_MSG = "Invitation already exists. Please set parameter 'override' to update an existing invitation"
-GITHUB_COLLABORATOR_ROLE_NOT_UPDATED_MSG = "User is already a collaborator. Please set parameter 'override' to update the role of user"
+GITHUB_COLLABORATOR_INVITATION_NOT_UPDATED_MSG = (
+    "Invitation already exists. Please set parameter 'override' to update an existing invitation"
+)
+GITHUB_COLLABORATOR_ROLE_NOT_UPDATED_MSG = (
+    "User is already a collaborator. Please set parameter 'override' to update the role of user"
+)
 GITHUB_USER_NOT_COLLABORATOR_MSG = 'User "{user_name}" is not a direct collaborator to repo "{repo_full_name}" and no pending invitations exist'
 GITHUB_COLLABORATOR_INVITATION_DELETED_MSG = 'User "{user_name}" is not a direct collaborator to repo "{repo_full_name}", all pending invitations deleted'
-GITHUB_COLLABORATOR_REMOVED_MSG = 'User "{user_name}" successfully removed as a collaborator from repo "{repo_full_name}"'
+GITHUB_COLLABORATOR_REMOVED_MSG = (
+    'User "{user_name}" successfully removed as a collaborator from repo "{repo_full_name}"'
+)
 GITHUB_LABEL_ADDED_MSG = (
     'Label(s) "{labels}" successfully added to the issue_number: "{issue_number}"'
 )
@@ -76,7 +88,9 @@ GITHUB_PARAM_AFFILIATION = "affiliation"
 GITHUB_PARAM_AFFILIATION_DIRECT = "direct"
 GITHUB_PHANTOM_SYS_INFO_URL = "/system_info"
 GITHUB_PHANTOM_ASSET_INFO_URL = "/asset/{asset_id}"
-GITHUB_AUTHORIZE_URL = "https://github.com/login/oauth/authorize?client_id={client_id}&scope={scope}&state={state}"
+GITHUB_AUTHORIZE_URL = (
+    "https://github.com/login/oauth/authorize?client_id={client_id}&scope={scope}&state={state}"
+)
 GITHUB_ACCESS_TOKEN_URL = "https://github.com/login/oauth/access_token"  # noqa: S105
 
 GITHUB_AUTHORIZE_ENDPOINT = "https://github.com/login/oauth/authorize"
@@ -85,8 +99,7 @@ GITHUB_TOKEN_ENDPOINT = "https://github.com/login/oauth/access_token"  # noqa: S
 GITHUB_DEVICE_CODE_ENDPOINT = "https://github.com/login/device/code"
 GITHUB_DEVICE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:device_code"
 GITHUB_DEVICE_VERIFICATION_MSG = (
-    "To authorize this app, open {verification_uri} in a browser and enter code: "
-    "{user_code}"
+    "To authorize this app, open {verification_uri} in a browser and enter code: {user_code}"
 )
 GITHUB_DEVICE_WAITING_MSG = "Waiting for you to authorize the device..."
 GITHUB_DEVICE_AUTH_TIMEOUT_MSG = (

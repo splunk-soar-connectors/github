@@ -42,9 +42,7 @@ if TYPE_CHECKING:
 logger = getLogger()
 
 
-def run_test_connectivity(
-    soar: SOARClient, asset: Asset, *, app: App | None = None
-) -> None:
+def run_test_connectivity(soar: SOARClient, asset: Asset, *, app: App | None = None) -> None:
     """Validate the asset configuration for connectivity using supplied configuration.
 
     Supports both credential styles:
@@ -69,8 +67,7 @@ def run_test_connectivity(
     if response.status_code == 401:
         logger.error("Authentication failed (HTTP 401) during connectivity test")
         raise ActionFailure(
-            f"{GITHUB_TEST_CONNECTIVITY_FAILED_MSG}: "
-            "HTTP 401 — check your configured credentials."
+            f"{GITHUB_TEST_CONNECTIVITY_FAILED_MSG}: HTTP 401 — check your configured credentials."
         )
     _check_response(response)
 
@@ -84,9 +81,7 @@ def _authorize_oauth(soar: SOARClient, asset: Asset, *, app: App | None) -> None
         raise ActionFailure(GITHUB_CONFIG_PARAMS_REQUIRED)
 
     if app is None:  # pragma: no cover - defensive; app is always supplied at runtime
-        raise ActionFailure(
-            f"{GITHUB_TEST_CONNECTIVITY_FAILED_MSG}: OAuth flow unavailable."
-        )
+        raise ActionFailure(f"{GITHUB_TEST_CONNECTIVITY_FAILED_MSG}: OAuth flow unavailable.")
 
     # Use the SDK-native webhook URL as the OAuth redirect URI. This resolves to
     # the platform's configured webhook port (defaulting to 3500).

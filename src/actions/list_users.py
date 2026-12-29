@@ -58,15 +58,11 @@ class ListUsersOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[29939753])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     name: str | None = OutputField(example_values=["Test User"])
-    email: str | None = OutputField(
-        cef_types=["email"], example_values=["test@example.com"]
-    )
+    email: str | None = OutputField(cef_types=["email"], example_values=["test@example.com"])
     node_id: str = OutputField(
         example_values=["MDQ6VXNlcjI5OTM5NzUz"]  # pragma: allowlist secret
     )
@@ -90,9 +86,7 @@ class ListUsersOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
     starred_at: str | None = OutputField(example_values=["2020-07-09T00:17:55Z"])
     user_view_type: str | None = OutputField(example_values=["public"])
 
@@ -101,16 +95,12 @@ class ListUsersSummary(ActionOutput):
     total_users: int = OutputField(example_values=[10])
 
 
-def list_users(
-    params: ListUsersParams, soar: SOARClient, asset: Asset
-) -> list[ListUsersOutput]:
+def list_users(params: ListUsersParams, soar: SOARClient, asset: Asset) -> list[ListUsersOutput]:
     if params.limit is not None and params.limit <= 0:
         raise ActionFailure("limit must be a positive integer")
     endpoint = _format_endpoint(
         GITHUB_LIST_USERS_ENDPOINT, organization_name=params.organization_name
     )
-    output = [
-        ListUsersOutput(**u) for u in _paginate_all(endpoint, asset, limit=params.limit)
-    ]
+    output = [ListUsersOutput(**u) for u in _paginate_all(endpoint, asset, limit=params.limit)]
     soar.set_summary(ListUsersSummary(total_users=len(output)))
     return output

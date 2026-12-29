@@ -28,9 +28,7 @@ logger = getLogger()
 
 
 class ListOrganizationsParams(Params):
-    limit: int | None = Param(
-        description="Maximum number of organizations to be fetched"
-    )
+    limit: int | None = Param(description="Maximum number of organizations to be fetched")
 
 
 class ListOrganizationsOutput(ActionOutput):
@@ -88,9 +86,7 @@ def list_organizations(
         raise ActionFailure("limit must be a positive integer")
     output = [
         ListOrganizationsOutput(**o)
-        for o in _paginate_all(
-            GITHUB_LIST_ORGANIZATIONS_ENDPOINT, asset, limit=params.limit
-        )
+        for o in _paginate_all(GITHUB_LIST_ORGANIZATIONS_ENDPOINT, asset, limit=params.limit)
     ]
     soar.set_summary(ListOrganizationsSummary(total_organizations=len(output)))
     return output

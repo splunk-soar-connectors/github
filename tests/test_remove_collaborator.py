@@ -45,9 +45,7 @@ def test_remove_collaborator_fails_when_access_remains_after_delete(monkeypatch)
 
     with pytest.raises(ActionFailure, match="through team or organization"):
         remove_module.remove_collaborator(
-            RemoveCollaboratorParams(
-                repo_owner="splunk", repo_name="connector", user="octocat"
-            ),
+            RemoveCollaboratorParams(repo_owner="splunk", repo_name="connector", user="octocat"),
             Mock(),
             Mock(),
         )
@@ -67,9 +65,7 @@ def test_remove_collaborator_fails_for_non_direct_effective_access(monkeypatch):
 
     with pytest.raises(ActionFailure, match='still has "write" access'):
         remove_module.remove_collaborator(
-            RemoveCollaboratorParams(
-                repo_owner="splunk", repo_name="connector", user="octocat"
-            ),
+            RemoveCollaboratorParams(repo_owner="splunk", repo_name="connector", user="octocat"),
             Mock(),
             Mock(),
         )

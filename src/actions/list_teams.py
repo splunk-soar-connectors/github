@@ -47,16 +47,12 @@ class PermissionsOutput(ActionOutput):
 
 class ParentOutput(ActionOutput):
     id: float = OutputField(cef_types=["github team id"], example_values=[2825461])
-    name: str = OutputField(
-        cef_types=["github team name"], example_values=["parent team"]
-    )
+    name: str = OutputField(cef_types=["github team name"], example_values=["parent team"])
     description: str | None = OutputField(example_values=["Parent team"])
     html_url: str = OutputField(
         cef_types=["url"], example_values=["https://github.com/orgs/test/teams/parent"]
     )
-    ldap_dn: str | None = OutputField(
-        example_values=["uid=parent,ou=teams,dc=example,dc=com"]
-    )
+    ldap_dn: str | None = OutputField(example_values=["uid=parent,ou=teams,dc=example,dc=com"])
     members_url: str = OutputField(
         cef_types=["url"],
         example_values=["https://api.github.com/teams/2825461/members{/member}"],
@@ -64,9 +60,7 @@ class ParentOutput(ActionOutput):
     node_id: str = OutputField(
         example_values=["MDQ6VGVhbTI4JmcyNjE="]  # pragma: allowlist secret
     )
-    notification_setting: str | None = OutputField(
-        example_values=["notifications_enabled"]
-    )
+    notification_setting: str | None = OutputField(example_values=["notifications_enabled"])
     permission: str = OutputField(example_values=["pull"])
     privacy: str | None = OutputField(example_values=["closed"])
     repositories_url: str = OutputField(
@@ -96,9 +90,7 @@ class ListTeamsOutput(ActionOutput):
         cef_types=["url"],
         example_values=["https://github.com/orgs/test/teams/new-team"],
     )
-    ldap_dn: str | None = OutputField(
-        example_values=["uid=new-team,ou=teams,dc=example,dc=com"]
-    )
+    ldap_dn: str | None = OutputField(example_values=["uid=new-team,ou=teams,dc=example,dc=com"])
     members_url: str = OutputField(
         cef_types=["url"],
         example_values=["https://api.github.com/teams/2825460/members{/member}"],
@@ -106,9 +98,7 @@ class ListTeamsOutput(ActionOutput):
     node_id: str = OutputField(
         example_values=["MDQ6VGVhbTI4JmcyNjA="]  # pragma: allowlist secret
     )
-    notification_setting: str | None = OutputField(
-        example_values=["notifications_enabled"]
-    )
+    notification_setting: str | None = OutputField(example_values=["notifications_enabled"])
     parent: ParentOutput | None = OutputField()
     permissions: PermissionsOutput | None = OutputField()
     repositories_url: str = OutputField(
@@ -124,16 +114,10 @@ class ListTeamsSummary(ActionOutput):
     total_teams: int = OutputField(example_values=[10])
 
 
-def list_teams(
-    params: ListTeamsParams, soar: SOARClient, asset: Asset
-) -> list[ListTeamsOutput]:
+def list_teams(params: ListTeamsParams, soar: SOARClient, asset: Asset) -> list[ListTeamsOutput]:
     if params.limit is not None and params.limit <= 0:
         raise ActionFailure("limit must be a positive integer")
-    endpoint = _format_endpoint(
-        GITHUB_LIST_TEAMS_ENDPOINT, org_name=params.organization_name
-    )
-    output = [
-        ListTeamsOutput(**t) for t in _paginate_all(endpoint, asset, limit=params.limit)
-    ]
+    endpoint = _format_endpoint(GITHUB_LIST_TEAMS_ENDPOINT, org_name=params.organization_name)
+    output = [ListTeamsOutput(**t) for t in _paginate_all(endpoint, asset, limit=params.limit)]
     soar.set_summary(ListTeamsSummary(total_teams=len(output)))
     return output

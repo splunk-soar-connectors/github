@@ -84,9 +84,7 @@ def _is_valid_query_string(query_string: str) -> bool:
 # ---------------------------------------------------------------------------
 
 
-def make_request(
-    params: GitHubMakeRequestParams, asset: Asset
-) -> GitHubMakeRequestOutput:
+def make_request(params: GitHubMakeRequestParams, asset: Asset) -> GitHubMakeRequestOutput:
     """Execute an arbitrary HTTP request against the GitHub API.
 
     Handles both authentication modes configured on the asset: personal access

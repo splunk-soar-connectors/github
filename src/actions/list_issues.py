@@ -53,9 +53,7 @@ class CreatorOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[73419])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(example_values=["MDQ6VXNlcjczNDE5"])
@@ -79,9 +77,7 @@ class CreatorOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class MilestoneOutput(ActionOutput):
@@ -147,13 +143,9 @@ class AssigneeOutput(ActionOutput):
         example_values=["https://api.github.com/users/username/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/username"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/username"])
     id: float = OutputField(example_values=[7614131])
-    login: str = OutputField(
-        cef_types=["github username"], example_values=["testusername"]
-    )
+    login: str = OutputField(cef_types=["github username"], example_values=["testusername"])
     node_id: str = OutputField(example_values=["LAKSJDOIWsase="])
     organizations_url: str = OutputField(
         cef_types=["url"], example_values=["https://api.github.com/users/username/orgs"]
@@ -203,9 +195,7 @@ class AssigneesOutput(ActionOutput):
         example_values=["https://api.github.com/users/username/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/username"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/username"])
     id: float = OutputField(example_values=[7614131])
     login: str = OutputField(cef_types=["github username"], example_values=["username"])
     node_id: str = OutputField(example_values=["LAKSJDOIWsase="])
@@ -269,9 +259,7 @@ class UserOutput(ActionOutput):
         example_values=["https://api.github.com/users/username/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/username"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/username"])
     id: float = OutputField(example_values=[99999])
     login: str = OutputField(cef_types=["github username"], example_values=["username"])
     node_id: str = OutputField(example_values=["LAKSJDOIWsase="])
@@ -306,9 +294,7 @@ class ListIssuesOutput(PermissiveActionOutput):
     number: int = OutputField(
         cef_types=["github issue id"], example_values=[4], column_name="Issue Number"
     )
-    title: str = OutputField(
-        example_values=["Test issue title here"], column_name="Issue Title"
-    )
+    title: str = OutputField(example_values=["Test issue title here"], column_name="Issue Title")
     body: str | None = OutputField(
         example_values=["Test issue body right here"], column_name="Issue Body"
     )
@@ -326,16 +312,12 @@ class ListIssuesOutput(PermissiveActionOutput):
     comments: float = OutputField(example_values=[0])
     comments_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/username/testrepo/issues/4/comments"
-        ],
+        example_values=["https://api.github.com/repos/username/testrepo/issues/4/comments"],
     )
     created_at: str = OutputField(example_values=["2018-04-23T01:15:25Z"])
     events_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/username/testrepo/issues/4/events"
-        ],
+        example_values=["https://api.github.com/repos/username/testrepo/issues/4/events"],
     )
     html_url: str = OutputField(
         cef_types=["url"],
@@ -345,9 +327,7 @@ class ListIssuesOutput(PermissiveActionOutput):
     labels: list[LabelsOutput]
     labels_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/username/testrepo/issues/4/labels{/name}"
-        ],
+        example_values=["https://api.github.com/repos/username/testrepo/issues/4/labels{/name}"],
     )
     locked: bool
     milestone: MilestoneOutput | None
@@ -377,9 +357,7 @@ def _flatten_assignee(item: dict) -> dict:
     return item
 
 
-def list_issues(
-    params: ListIssuesParams, soar: SOARClient, asset: Asset
-) -> list[ListIssuesOutput]:
+def list_issues(params: ListIssuesParams, soar: SOARClient, asset: Asset) -> list[ListIssuesOutput]:
     if params.limit is not None and params.limit <= 0:
         raise ActionFailure("limit must be a positive integer")
     endpoint = _format_endpoint(

@@ -56,9 +56,7 @@ def _effective_permission(
     return response.json().get("permission") or "unknown"
 
 
-def _raise_if_access_remains(
-    params: "RemoveCollaboratorParams", user: str, asset: Asset
-) -> None:
+def _raise_if_access_remains(params: "RemoveCollaboratorParams", user: str, asset: Asset) -> None:
     permission = _effective_permission(params, user, asset)
     if permission:
         repo = f"{params.repo_owner}/{params.repo_name}"
@@ -118,14 +116,10 @@ def remove_collaborator(
                 repo_name=params.repo_name,
                 user_name=user,
             )
-            _check_response(
-                call_github(GITHUB_REQUEST_DELETE.upper(), remove_endpoint, asset)
-            )
+            _check_response(call_github(GITHUB_REQUEST_DELETE.upper(), remove_endpoint, asset))
             _raise_if_access_remains(params, user, asset)
             soar.set_message(
-                GITHUB_COLLABORATOR_REMOVED_MSG.format(
-                    repo_full_name=repo, user_name=user
-                )
+                GITHUB_COLLABORATOR_REMOVED_MSG.format(repo_full_name=repo, user_name=user)
             )
             return RemoveCollaboratorOutput(invite_deleted=False)
 
@@ -140,9 +134,7 @@ def remove_collaborator(
     for invitation in pending:
         if (
             user.lower()
-            == invitation.get(GITHUB_JSON_INVITEE, {})
-            .get(GITHUB_JSON_LOGIN, "")
-            .lower()
+            == invitation.get(GITHUB_JSON_INVITEE, {}).get(GITHUB_JSON_LOGIN, "").lower()
         ):
             del_endpoint = _format_endpoint(
                 GITHUB_UPDATE_DELETE_COLLABORATOR_INVITATION_ENDPOINT,
@@ -150,9 +142,7 @@ def remove_collaborator(
                 repo_name=params.repo_name,
                 invitation_id=invitation[GITHUB_JSON_ID],
             )
-            _check_response(
-                call_github(GITHUB_REQUEST_DELETE.upper(), del_endpoint, asset)
-            )
+            _check_response(call_github(GITHUB_REQUEST_DELETE.upper(), del_endpoint, asset))
             invite_deleted = True
 
     if not invite_deleted:

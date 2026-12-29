@@ -53,9 +53,7 @@ class CreatorOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/test"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/test"])
     id: float = OutputField(example_values=[73419])
     login: str = OutputField(cef_types=["github username"], example_values=["test"])
     node_id: str = OutputField(example_values=["MDQ6VXNlcjczNDE5"])
@@ -79,9 +77,7 @@ class CreatorOutput(ActionOutput):
         example_values=["https://api.github.com/users/test/subscriptions"],
     )
     type: str = OutputField(example_values=["User"])
-    url: str = OutputField(
-        cef_types=["url"], example_values=["https://api.github.com/users/test"]
-    )
+    url: str = OutputField(cef_types=["url"], example_values=["https://api.github.com/users/test"])
 
 
 class MilestoneOutput(ActionOutput):
@@ -122,9 +118,7 @@ class GetIssueParams(Params):
     repo_name: str = Param(
         description="Name of the repository", primary=True, cef_types=["github repo"]
     )
-    issue_number: int = Param(
-        description="Issue ID", primary=True, cef_types=["github issue id"]
-    )
+    issue_number: int = Param(description="Issue ID", primary=True, cef_types=["github issue id"])
 
 
 class AssigneeOutput(ActionOutput):
@@ -142,22 +136,16 @@ class AssigneeOutput(ActionOutput):
     )
     following_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/users/repoowner/following{/other_user}"
-        ],
+        example_values=["https://api.github.com/users/repoowner/following{/other_user}"],
     )
     gists_url: str = OutputField(
         cef_types=["url"],
         example_values=["https://api.github.com/users/repoowner/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/repoowner"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/repoowner"])
     id: float = OutputField(example_values=[11890709])
-    login: str = OutputField(
-        cef_types=["github username"], example_values=["repoowner"]
-    )
+    login: str = OutputField(cef_types=["github username"], example_values=["repoowner"])
     node_id: str = OutputField(
         example_values=["MDQ6VXNlcjExODkwNzA5"]  # pragma: allowlist secret
     )
@@ -176,9 +164,7 @@ class AssigneeOutput(ActionOutput):
     site_admin: bool
     starred_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/users/repoowner/starred{/owner}{/repo}"
-        ],
+        example_values=["https://api.github.com/users/repoowner/starred{/owner}{/repo}"],
     )
     subscriptions_url: str = OutputField(
         cef_types=["url"],
@@ -205,22 +191,16 @@ class AssigneesOutput(ActionOutput):
     )
     following_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/users/repoowner/following{/other_user}"
-        ],
+        example_values=["https://api.github.com/users/repoowner/following{/other_user}"],
     )
     gists_url: str = OutputField(
         cef_types=["url"],
         example_values=["https://api.github.com/users/repoowner/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/repoowner"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/repoowner"])
     id: float = OutputField(example_values=[11890709])
-    login: str = OutputField(
-        cef_types=["github username"], example_values=["repoowner"]
-    )
+    login: str = OutputField(cef_types=["github username"], example_values=["repoowner"])
     node_id: str = OutputField(
         example_values=["MDQ6VXNlcjExODkwNzA5"]  # pragma: allowlist secret
     )
@@ -239,9 +219,7 @@ class AssigneesOutput(ActionOutput):
     site_admin: bool
     starred_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/users/repoowner/starred{/owner}{/repo}"
-        ],
+        example_values=["https://api.github.com/users/repoowner/starred{/owner}{/repo}"],
     )
     subscriptions_url: str = OutputField(
         cef_types=["url"],
@@ -268,22 +246,16 @@ class UserOutput(ActionOutput):
     )
     following_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/users/repoowner/following{/other_user}"
-        ],
+        example_values=["https://api.github.com/users/repoowner/following{/other_user}"],
     )
     gists_url: str = OutputField(
         cef_types=["url"],
         example_values=["https://api.github.com/users/repoowner/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/repoowner"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/repoowner"])
     id: float = OutputField(example_values=[11890709])
-    login: str = OutputField(
-        cef_types=["github username"], example_values=["repoowner"]
-    )
+    login: str = OutputField(cef_types=["github username"], example_values=["repoowner"])
     node_id: str = OutputField(
         example_values=["MDQ6VXNlcjExODkwNzA5"]  # pragma: allowlist secret
     )
@@ -302,9 +274,7 @@ class UserOutput(ActionOutput):
     site_admin: bool
     starred_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/users/repoowner/starred{/owner}{/repo}"
-        ],
+        example_values=["https://api.github.com/users/repoowner/starred{/owner}{/repo}"],
     )
     subscriptions_url: str = OutputField(
         cef_types=["url"],
@@ -338,9 +308,7 @@ class ClosedByOutput(ActionOutput):
         example_values=["https://api.github.com/users/testbg11/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/testbg11"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/testbg11"])
     id: float = OutputField(example_values=[53362718])
     login: str = OutputField(cef_types=["github username"], example_values=["testbg11"])
     node_id: str = OutputField(
@@ -376,24 +344,18 @@ class GetIssueOutput(PermissiveActionOutput):
     assignee: AssigneeOutput | None
     assignees: list[AssigneesOutput]
     author_association: str = OutputField(example_values=["OWNER"])
-    body: str | None = OutputField(
-        example_values=["This is the body I believe of the issue"]
-    )
+    body: str | None = OutputField(example_values=["This is the body I believe of the issue"])
     closed_at: str | None
     closed_by: ClosedByOutput | None
     comments: float = OutputField(example_values=[1])
     comments_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/repoowner/TestingAPI/issues/1/comments"
-        ],
+        example_values=["https://api.github.com/repos/repoowner/TestingAPI/issues/1/comments"],
     )
     created_at: str = OutputField(example_values=["2019-07-16T19:52:15Z"])
     events_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/repoowner/TestingAPI/issues/1/events"
-        ],
+        example_values=["https://api.github.com/repos/repoowner/TestingAPI/issues/1/events"],
     )
     html_url: str = OutputField(
         cef_types=["url"],
@@ -402,9 +364,7 @@ class GetIssueOutput(PermissiveActionOutput):
     id: float = OutputField(example_values=[468834090])
     labels_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/repos/repoowner/TestingAPI/issues/1/labels{/name}"
-        ],
+        example_values=["https://api.github.com/repos/repoowner/TestingAPI/issues/1/labels{/name}"],
     )
     locked: bool
     milestone: MilestoneOutput | None

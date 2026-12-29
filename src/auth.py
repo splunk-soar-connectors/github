@@ -61,9 +61,7 @@ def build_pat_auth(asset: Asset) -> StaticTokenAuth:
     return StaticTokenAuth(asset.personal_access_token)
 
 
-def _build_oauth_config(
-    asset: Asset, *, redirect_uri: str | None = None
-) -> OAuthConfig:
+def _build_oauth_config(asset: Asset, *, redirect_uri: str | None = None) -> OAuthConfig:
     """Build the OAuth config shared by the flow and the bearer auth."""
     return OAuthConfig(
         client_id=asset.client_id,
@@ -85,9 +83,7 @@ def _github_oauth_http_client() -> httpx.Client:
     return httpx.Client(headers={"Accept": "application/json"}, timeout=DEFAULT_TIMEOUT)
 
 
-def build_oauth_client(
-    asset: Asset, *, redirect_uri: str | None = None
-) -> SOARAssetOAuthClient:
+def build_oauth_client(asset: Asset, *, redirect_uri: str | None = None) -> SOARAssetOAuthClient:
     """Return the SDK OAuth client bound to the asset's persisted auth_state."""
     return SOARAssetOAuthClient(
         _build_oauth_config(asset, redirect_uri=redirect_uri),

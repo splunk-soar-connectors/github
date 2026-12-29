@@ -40,9 +40,7 @@ class ListCommentsParams(Params):
     repo_name: str = Param(
         description="Name of the repository", primary=True, cef_types=["github repo"]
     )
-    issue_number: int = Param(
-        description="Issue ID", primary=True, cef_types=["github issue id"]
-    )
+    issue_number: int = Param(description="Issue ID", primary=True, cef_types=["github issue id"])
     limit: int | None = Param(description="Maximum number of comments to be fetched")
 
 
@@ -61,22 +59,16 @@ class UserOutput(ActionOutput):
     )
     following_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/users/repoowner/following{/other_user}"
-        ],
+        example_values=["https://api.github.com/users/repoowner/following{/other_user}"],
     )
     gists_url: str = OutputField(
         cef_types=["url"],
         example_values=["https://api.github.com/users/repoowner/gists{/gist_id}"],
     )
     gravatar_id: str | None
-    html_url: str = OutputField(
-        cef_types=["url"], example_values=["https://github.com/repoowner"]
-    )
+    html_url: str = OutputField(cef_types=["url"], example_values=["https://github.com/repoowner"])
     id: float = OutputField(example_values=[99999999])
-    login: str = OutputField(
-        cef_types=["github username"], example_values=["repoowner"]
-    )
+    login: str = OutputField(cef_types=["github username"], example_values=["repoowner"])
     node_id: str = OutputField(
         example_values=["MDQ6VXNlcjExODkwNzA5"]  # pragma: allowlist secret
     )
@@ -95,9 +87,7 @@ class UserOutput(ActionOutput):
     site_admin: bool
     starred_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://api.github.com/users/repoowner/starred{/owner}{/repo}"
-        ],
+        example_values=["https://api.github.com/users/repoowner/starred{/owner}{/repo}"],
     )
     subscriptions_url: str = OutputField(
         cef_types=["url"],
@@ -111,15 +101,11 @@ class UserOutput(ActionOutput):
 
 class ListCommentsOutput(PermissiveActionOutput):
     author_association: str = OutputField(example_values=["OWNER"])
-    body: str | None = OutputField(
-        example_values=["I am writing a comment to this issue"]
-    )
+    body: str | None = OutputField(example_values=["I am writing a comment to this issue"])
     created_at: str = OutputField(example_values=["2019-07-16T19:52:27Z"])
     html_url: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://github.com/repoowner/TestingAPI/issues/1#issuecomment-511961016"
-        ],
+        example_values=["https://github.com/repoowner/TestingAPI/issues/1#issuecomment-511961016"],
     )
     id: float = OutputField(example_values=[511961016])
     issue_url: str = OutputField(
@@ -156,9 +142,6 @@ def list_comments(
         repo_name=params.repo_name,
         issue_number=params.issue_number,
     )
-    output = [
-        ListCommentsOutput(**c)
-        for c in _paginate_all(endpoint, asset, limit=params.limit)
-    ]
+    output = [ListCommentsOutput(**c) for c in _paginate_all(endpoint, asset, limit=params.limit)]
     soar.set_summary(ListCommentsSummary(total_comments=len(output)))
     return output

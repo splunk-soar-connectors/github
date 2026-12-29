@@ -60,19 +60,13 @@ class RemoveMemberParams(Params):
 
 
 class RemoveMemberOutput(ActionOutput):
-    status: str = OutputField(
-        example_values=["success", "failed"], column_name="Status"
-    )
+    status: str = OutputField(example_values=["success", "failed"], column_name="Status")
 
 
-def remove_member(
-    params: RemoveMemberParams, soar: SOARClient, asset: Asset
-) -> RemoveMemberOutput:
+def remove_member(params: RemoveMemberParams, soar: SOARClient, asset: Asset) -> RemoveMemberOutput:
     team_id = _resolve_team_id(params.team, params.organization_name, asset)
 
-    members = _paginate_all(
-        _format_endpoint(GITHUB_GET_MEMBERS_ENDPOINT, team_id=team_id), asset
-    )
+    members = _paginate_all(_format_endpoint(GITHUB_GET_MEMBERS_ENDPOINT, team_id=team_id), asset)
     for member in members:
         if member.get(GITHUB_JSON_LOGIN, "").lower() == params.user.lower():
             _check_response(
@@ -87,16 +81,12 @@ def remove_member(
                 )
             )
             soar.set_message(
-                GITHUB_MEMBER_REMOVAL_MSG.format(
-                    user_name=params.user, team=params.team
-                )
+                GITHUB_MEMBER_REMOVAL_MSG.format(user_name=params.user, team=params.team)
             )
             return RemoveMemberOutput(status="success")
 
     pending = _paginate_all(
-        _format_endpoint(
-            GITHUB_LIST_MEMBERS_PENDING_INVITATIONS_ENDPOINT, team_id=team_id
-        ),
+        _format_endpoint(GITHUB_LIST_MEMBERS_PENDING_INVITATIONS_ENDPOINT, team_id=team_id),
         asset,
     )
     for invitation in pending:
@@ -113,9 +103,7 @@ def remove_member(
                 )
             )
             soar.set_message(
-                GITHUB_MEMBER_REMOVAL_MSG.format(
-                    user_name=params.user, team=params.team
-                )
+                GITHUB_MEMBER_REMOVAL_MSG.format(user_name=params.user, team=params.team)
             )
             return RemoveMemberOutput(status="success")
 
